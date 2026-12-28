@@ -1,5 +1,5 @@
-/* v1.6.0 */
-:root{--ver:"1.6.0"}
+/* v1.6.1 */
+:root{--ver:"1.6.1"}
 @font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/b400.woff2)}
 @font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/b500.woff2)}
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/b600.woff2)}
@@ -102,4 +102,6 @@ input[type=range]{-webkit-appearance:none;appearance:none;border:0;padding:0;bac
 #cel canvas{position:absolute;inset:0;width:100%;height:100%}.cin{position:relative;height:100%;max-width:460px;margin:auto;padding:24px 22px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:8px}.cin svg{width:min(56vw,230px,30dvh);flex:none}.cin h2{font-size:clamp(46px,15vw,68px)}.cin p{font-size:18px;color:#dce5cf}.cst{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;margin:14px 0 20px}.cst b{display:block;font-size:40px;color:var(--yel)}.cst span{color:#dce5cf}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{animation:none!important;transition:none!important}}
 /* Indlæsningsskærm. Forsvinder af sig selv efter 5 sek., hvis noget går galt. */
-#splash{position:fixed;inset:0;z-index:60;background:#1f2d27;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;transition:opacity .2s;animation:spx .01s 5s forwards}#splash.ud{opacity:0}#splash svg{width:190px;height:174px}#splash p{font:700 34px/1.1 BC,"Arial Narrow",sans-serif;overflow-wrap:anywhere}#splash p:empty{display:none}@keyframes spx{to{visibility:hidden;opacity:0;pointer-events:none}}
+#splash{position:fixed;inset:0;z-index:60;background:#1f2d27;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;transition:opacity .5s ease;animation:spx .01s 5s forwards}#splash.ud{opacity:0;pointer-events:none}#splash svg,#splash p{transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .3s}#splash.ud svg{transform:scale(1.7);opacity:0}#splash.ud p{transform:translateY(-14px);opacity:0}
+.ind .hero>.in,.ind main{animation:ind .55s cubic-bezier(.2,.8,.2,1)}.ind .hero>.in{animation-name:inh}.ind nav{animation:indn .55s cubic-bezier(.2,.8,.2,1)}@keyframes ind{from{transform:translateY(24px)}}@keyframes inh{from{transform:translateY(16px);opacity:0}}@keyframes indn{from{transform:translateY(100%)}}
+#splash svg{width:190px;height:174px}#splash p{font:700 34px/1.1 BC,"Arial Narrow",sans-serif;overflow-wrap:anywhere}#splash p:empty{display:none}@keyframes spx{to{visibility:hidden;opacity:0;pointer-events:none}}

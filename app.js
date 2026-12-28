@@ -1,5 +1,5 @@
 /* Træningsapp. Al data ligger i ét objekt (S), som gemmes i IndexedDB på telefonen. */
-const VERSION='1.6.0';
+const VERSION='1.6.1';
 // Valgfrit: adressen på din egen serverfunktion til AI-skøn. Den får {text} og skal svare {items:[{navn,gram,kcal,protein}]}.
 // Læg aldrig en API-nøgle i denne fil.
 const AI_URL='';
