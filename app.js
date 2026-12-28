@@ -1,5 +1,5 @@
 /* Træningsapp. Al data ligger i ét objekt (S), som gemmes i IndexedDB på telefonen. */
-const VERSION='1.3.0';
+const VERSION='1.4.0';
 // Valgfrit: adressen på din egen serverfunktion til AI-skøn. Den får {text} og skal svare {items:[{navn,gram,kcal,protein}]}.
 // Læg aldrig en API-nøgle i denne fil.
 const AI_URL='';
@@ -433,9 +433,12 @@ async function boot(){try{DB=await openDB();const s=await idb('get');if(s)S=migr
  // Design og kode skal have samme version. Ellers hentes alt forfra én gang.
  const cv=getComputedStyle(document.documentElement).getPropertyValue('--ver').replace(/["'\s]/g,'');let tried=1;try{tried=sessionStorage.getItem('ret-m')}catch{}
  if(cv!=VERSION&&!tried&&navigator.onLine){try{sessionStorage.setItem('ret-m','1');await flush();for(const k of await caches.keys())if(k.startsWith('m-app-'))await caches.delete(k);await(await navigator.serviceWorker.getRegistration('./'))?.unregister()}catch{}location.reload();return}
- if('serviceWorker'in navigator&&location.protocol!='file:'){try{const had=!!navigator.serviceWorker.controller,t1=Date.now();let seen=t1,done_=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done_){done_=1;flush().finally(()=>location.reload())}});
+ if('serviceWorker'in navigator&&location.protocol!='file:'){try{const had=!!navigator.serviceWorker.controller,t1=Date.now();let seen=t1,done_=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done_){done_=1;try{sessionStorage.setItem('hop-m','1')}catch{}flush().finally(()=>location.reload())}});
   reg=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
   // Lige efter åbning opdaterer appen selv. Ellers viser forsiden en knap. Aldrig under en træning.
   const ready=()=>{if(!reg.waiting||!navigator.serviceWorker.controller)return;updReady=1;if(!S.act&&!DG.open&&!C.open&&Date.now()-seen<15e3)A.upd();else if(view=='hj'&&!DG.open)render()};
   const watch=()=>reg.installing?.addEventListener('statechange',ready);reg.addEventListener('updatefound',watch);watch();ready();document.addEventListener('visibilitychange',()=>{if(!document.hidden){seen=Date.now();ready();reg.update().catch(()=>{})}})}catch{}}}
+// Velkomstskærm: tæller fra 0 til 100 % på 2 sekunder. Springes over, når appen genindlæser efter en opdatering.
+(()=>{const e=$('splash');if(!e)return;let hop=0;try{hop=sessionStorage.getItem('hop-m');sessionStorage.removeItem('hop-m')}catch{}if(hop){e.remove();return}
+ const b=e.querySelector('.spb i'),p=e.querySelector('.spp'),f=e.querySelector('svg'),st=performance.now(),go=n=>{const u=Math.max(0,Math.min(1,(n-st)/2000));b.style.width=u*100+'%';p.textContent=Math.floor(u*100)+' %';e.firstElementChild.setAttribute('aria-valuenow',Math.floor(u*100));f.innerHTML=draw(CHEER,still.matches?1:(1-Math.cos(u*4*Math.PI))/2);if(u<1)return requestAnimationFrame(go);setTimeout(()=>{const a=an(e,[{opacity:1},{opacity:0}],{duration:260,easing:'ease-out'});if(a)a.onfinish=()=>e.remove();else e.remove()},120)};requestAnimationFrame(go)})();
 boot();
