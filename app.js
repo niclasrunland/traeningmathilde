@@ -1,5 +1,5 @@
 /* Træningsapp. Al data ligger i ét objekt (S), som gemmes i IndexedDB på telefonen. */
-const VERSION='1.5.0';
+const VERSION='1.6.0';
 // Valgfrit: adressen på din egen serverfunktion til AI-skøn. Den får {text} og skal svare {items:[{navn,gram,kcal,protein}]}.
 // Læg aldrig en API-nøgle i denne fil.
 const AI_URL='';
@@ -446,7 +446,4 @@ async function boot(){try{DB=await openDB();const s=await idb('get');if(s)S=migr
   // Lige efter åbning opdaterer appen selv. Ellers viser forsiden en knap. Aldrig under en træning.
   const ready=()=>{if(!reg.waiting||!navigator.serviceWorker.controller)return;updReady=1;if(!S.act&&!DG.open&&!C.open&&Date.now()-seen<15e3)A.upd();else if(view=='hj'&&!DG.open)render()};
   const watch=()=>reg.installing?.addEventListener('statechange',ready);reg.addEventListener('updatefound',watch);watch();ready();document.addEventListener('visibilitychange',()=>{if(!document.hidden){seen=Date.now();ready();reg.update().catch(()=>{})}})}catch{}}}
-// Velkomstskærm: tæller fra 0 til 100 % på 2 sekunder. Springes over, når appen genindlæser efter en opdatering.
-(()=>{const e=$('splash');if(!e)return;let hop=0;try{hop=sessionStorage.getItem('hop-m');sessionStorage.removeItem('hop-m')}catch{}if(hop){e.remove();return}
- const b=e.querySelector('.spb i'),p=e.querySelector('.spp'),f=e.querySelector('svg'),st=performance.now(),go=n=>{const u=Math.max(0,Math.min(1,(n-st)/2000));b.style.width=u*100+'%';p.textContent=Math.floor(u*100)+' %';e.firstElementChild.setAttribute('aria-valuenow',Math.floor(u*100));f.innerHTML=draw(CHEER,still.matches?1:(1-Math.cos(u*4*Math.PI))/2);if(u<1)return requestAnimationFrame(go);setTimeout(()=>{const a=an(e,[{opacity:1},{opacity:0}],{duration:260,easing:'ease-out'});if(a)a.onfinish=()=>e.remove();else e.remove()},120)};requestAnimationFrame(go)})();
 boot();
