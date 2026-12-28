@@ -1,4 +1,4 @@
-const V='1.1.0';
+const V='1.2.0';
 // V skal være den samme her, i app.js, style.css og index.html. Så kan gamle og nye filer aldrig blive blandet.
 const C='m-app-'+V;
 const F=['index.html','style.css','app.js','exercises.js','foods.js','vendor/zxing.min.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png',...['b400','b500','b600','b700','c600','c700'].map(f=>`fonts/${f}.woff2`)];

@@ -64,6 +64,7 @@ kick:{m:['glu'],k:'kg',l:'Baller',n:'Kickback i kabel',s:[[166,58],[172,62]],h:[
 bulgar:{m:['quad','glu'],k:'db',big:1,l:'Baller og forlår',n:'Bulgarsk split squat',s:[[152,62],[158,102]],h:[[148,124],[146,163]],hd:[[156,39],[166,80]],w:[[152,127],[158,167]],a:[192,208],a2:[94,164],toe2:[80,168],g:'bbox',d:'db',t:['Stå et godt skridt foran bænken med den bagerste fod på bænken.','Læn overkroppen lidt frem, og sænk dig lige ned.','Pres op gennem hælen på det forreste ben. Skift ben efter alle reps.'],f:'Den forreste fod står for tæt på bænken. Ryk den frem, så hælen bliver i gulvet.',q:'bulgarian split squat glute form'},
 stepup:{m:['quad','glu'],k:'db',big:1,l:'Baller og forlår',n:'Step-up',s:[[142,64],[172,30]],h:[[130,124],[169,92]],hd:[[148,42],[175,7]],w:[[144,129],[174,95]],a:[172,182],a2:[[118,208],[152,184]],g:'sbox',d:'db',t:['Sæt hele foden op på kassen.','Pres gennem hælen, og rejs dig op på kassen.','Sænk dig langsomt ned igen. Tag alle reps, og skift ben.'],f:'Du sætter af med det nederste ben. Lad det øverste ben gøre arbejdet.',q:'dumbbell step up glute form'}});
 P.benloft={m:['abs'],k:'bw',l:'Mave',n:'Liggende benløft',s:[98,203],h:[158,204],hd:[75,203],w:[146,209],eb:-1,la:1,a:[[250,199],[172,111]],t:['Lig på ryggen med hænderne ved siden af eller under bagdelen.','Løft de næsten strakte ben, til de peger mod loftet.','Sænk langsomt, så langt lænden bliver i gulvet.'],f:'Lænden slipper gulvet. Bøj knæene lidt, eller sænk benene mindre.',q:'lying leg raise form'};
+P.sidem={m:['sho'],k:'kg',l:'Skuldre',n:'Sidehævninger i maskine',v:1,sy:104,hy:162,w:[[42,150],[82,104]],pol:1,k_:[26,174],a:[26,208],g:'chair',d:'hnd',t:['Indstil sædet, så skuldrene er ud for maskinens led.','Løft armene ud til siden, til de er i skulderhøjde.','Sænk langsomt på 2-3 sek.'],f:'Du trækker skuldrene op mod ørerne. Hold dem nede.',q:'machine lateral raise form'};
 P.benpreshoj={...P.benpres,m:['glu','ham','quad'],l:'Baller og baglår',n:'Benpres, høje fødder',t:['Sæt fødderne højt på pladen i skulderbredde.','Sænk roligt, så langt lænden bliver på puden.','Pres op gennem hælene uden at låse knæene hårdt.'],f:'Bagdelen løfter sig fra sædet i bunden. Stop lidt før.',q:'leg press high foot placement glutes'};
 Object.assign(P.hip,{l:'Baller og baglår'});
 const ALT={
@@ -76,11 +77,16 @@ stepup:[['bulgar','Mere stræk i ballen.'],['split','Begge fødder i gulvet.'],[
 benpreshoj:[['benpres','Fødderne midt på pladen. Lidt mere forlår.'],['bulgar','Fri vægt og ét ben ad gangen.'],['hip','Rammer ballerne mest direkte.'],['goblet','Kræver kun en håndvægt.']],
 baenk:[['brystm','Maskinen styrer banen, så du kan træne tungt uden makker.'],['skraa','Samme muskler med mere vægt på øvre bryst.'],['armboj','Kræver intet udstyr.']],
 skraa:[['brystm','Stabil og nem at justere.'],['baenk','Samme pres, bare fladt.'],['flyes','Træner brystet uden at trætte triceps.']],
-brystm:[['baenk','Samme muskler med fri vægt.'],['skraa','Mere øvre bryst.'],['armboj','Kræver intet udstyr.']],
+brystm:[['flyes','Isolerer brystet i maskine.'],['skulderm','Pres i maskine med mere vægt på skuldrene.']],
 lat:[['latsmal','Samme maskine med et greb, der er skånsomt for skuldrene.'],['pull','Samme træk med støtte fra maskinen.'],['straekpull','Rammer ryggen uden at trætte biceps.']],
 pull:[['lat','Samme bevægelse siddende og let at justere.'],['latsmal','Smalt greb med lidt mere biceps.'],['straekpull','Rammer ryggen uden at trætte biceps.']],
 skulder:[['skulderm','Samme pres i en stabil maskine.'],['side','Isolerer skuldrene uden pres.']],
-pec:[['kabelrev','Samme bevægelse i kabeltårnet.'],['side','Træner skuldrene, dog mest siden.']],
+skulderm:[['sidem','Isolerer skuldrene i maskine.'],['brystm','Pres i maskine med mere vægt på brystet.']],
+sidem:[['skulderm','Træner skuldrene tungere.'],['pec','Bagsiden af skuldrene i maskine.']],
+flyes:[['brystm','Tungere pres, der også tager triceps.']],
+kabelrev:[['pec','Samme bevægelse i maskine.']],
+latsmal:[['lat','Bredere greb i samme maskine.'],['pull','Samme træk med støtte fra maskinen.']],
+pec:[['kabelrev','Samme bevægelse i kabeltårnet.'],['sidem','Træner siden af skuldrene i maskine.']],
 side:[['sidesid','Samme øvelse med mindre kropssving.'],['skulderm','Træner skuldrene tungere.']],
 tri:[['overhead','Rammer triceps i strakt stilling.'],['smalbaenk','Tungere øvelse, der også tager brystet.']],
 curl:[['kabelcurl','Jævn modstand hele vejen.'],['hammer','Tager også underarmene med.']],
