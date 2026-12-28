@@ -1,5 +1,5 @@
 /* Træningsapp. Al data ligger i ét objekt (S), som gemmes i IndexedDB på telefonen. */
-const VERSION='1.0.0';
+const VERSION='1.1.0';
 // Valgfrit: adressen på din egen serverfunktion til AI-skøn. Den får {text} og skal svare {items:[{navn,gram,kcal,protein}]}.
 // Læg aldrig en API-nøgle i denne fil.
 const AI_URL='';
@@ -14,15 +14,18 @@ const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</sv
 /* ---------- Data ---------- */
 const mk=(u,d,name,l,c)=>({u,d,name,items:l.map(([id,r],i)=>({u:u+i,id,r,s:0})),c});
 const PLAN=()=>[
-mk('ma',0,'Baller og ben A',[['hip','8-12 reps'],['benpreshoj','10-12 reps'],['siddecurl','10-12 reps'],['abdukt','15-20 reps'],['planke','20-45 sek.']],{k:'Cykel',m:10,p:0,t:'Roligt tempo'}),
+mk('ma',0,'Baller og ben A',[['hip','8-12 reps'],['benpreshoj','10-12 reps'],['siddecurl','10-12 reps'],['stepup','8-10 reps pr. ben'],['crunch','12-15 reps']],{k:'Cykel',m:10,p:0,t:'Roligt tempo'}),
 mk('on',2,'Overkrop og baller',[['lat','8-12 reps'],['skulder','8-12 reps'],['pec','12-15 reps'],['side','12-15 reps'],['kick','12-15 reps pr. ben']],{k:'Løbebånd',m:15,p:0,t:'Rask gang med 4-8 % stigning'}),
-mk('fr',4,'Baller og ben B',[['bulgar','8-10 reps pr. ben'],['goblet','10-12 reps'],['legcurl','10-12 reps'],['hip','12-15 reps'],['abdukt','15-20 reps']],null)];
+mk('fr',4,'Baller og ben B',[['bulgar','8-10 reps pr. ben'],['goblet','10-12 reps'],['legcurl','10-12 reps'],['hip','12-15 reps'],['kick','12-15 reps pr. ben']],null)];
 const APP='m-traening';
-const fresh=()=>({v:1,app:APP,prof:{name:'',age:null,h:null,sw:null,gw:null},set:{theme:'auto',big:120,small:75,step:{},rest:{},sound:1,fx:1,hap:1,bar:20},weeks:{1:{n:1,start:monday(iso()),goal:0,prot:0,days:PLAN(),done:{},logs:{}}},body:[],food:[],fav:[],acts:[],timer:null,notes:{},act:null,bak:0,snooze:0,born:Date.now(),kno:''});
+const fresh=()=>({v:1,app:APP,p2:1,prof:{name:'',age:null,h:null,sw:null,gw:null},set:{theme:'auto',big:120,small:75,step:{},rest:{},sound:1,fx:1,hap:1,bar:20},weeks:{1:{n:1,start:monday(iso()),goal:0,prot:0,days:PLAN(),done:{},logs:{}}},body:[],food:[],fav:[],acts:[],timer:null,notes:{},act:null,bak:0,snooze:0,born:Date.now(),kno:''});
 // Når datamodellen ændres: hæv v, og tilføj et trin her, så historikken følger med.
 function migrate(o){if(!o||typeof o!='object'||!o.weeks||!Object.keys(o.weeks).length)throw Error('format');if(o.app!=APP)throw Error('anden');if(o.v>1)throw Error('nyere');const b=fresh();
  const s={...b,...o,v:1,prof:{...b.prof,...o.prof},set:{...b.set,...o.set}};s.set.step??={};s.set.rest??={};if(!s.notes||typeof s.notes!='object')s.notes={};for(const k of['body','food','fav','acts'])if(!Array.isArray(s[k]))s[k]=[];
- for(const n in s.weeks){const w=s.weeks[n];if(!Array.isArray(w.days)||!w.days.length)throw Error('format');w.n=+n;w.done??={};w.logs??={};w.ses??={};w.goal=+w.goal||0;w.prot=+w.prot||0;w.start??=monday(iso())}return s}
+ for(const n in s.weeks){const w=s.weeks[n];if(!Array.isArray(w.days)||!w.days.length)throw Error('format');w.n=+n;w.done??={};w.logs??={};w.ses??={};w.goal=+w.goal||0;w.prot=+w.prot||0;w.start??=monday(iso())}
+ // 1.1.0: planke og hofteabduktion er skiftet ud i planen. Øvelser med loggede sæt røres ikke.
+ if(!o.p2)for(const w of Object.values(s.weeks))for(const i of w.days.flatMap(d=>d.items)){const n={ma3abdukt:['stepup','8-10 reps pr. ben'],ma4planke:['crunch','12-15 reps'],fr4abdukt:['kick','12-15 reps pr. ben']}[i.u+i.id];if(n&&!i.sw&&!w.done[i.u]&&!(w.logs[i.u]||[]).length){i.id=n[0];i.r=n[1]}}
+ s.p2=1;return s}
 let S=fresh(),DB=null,mem=false,cache={},saveT;
 const idb=(m,v)=>new Promise((ok,no)=>{const t=DB.transaction('kv',m=='get'?'readonly':'readwrite'),q=m=='get'?t.objectStore('kv').get('state'):t.objectStore('kv').put(v,'state');t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)});
 const openDB=()=>new Promise((ok,no)=>{const r=indexedDB.open('traening-m',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);setTimeout(()=>no(Error('timeout')),6000)});

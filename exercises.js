@@ -63,14 +63,17 @@ abdukt:{m:['glu'],k:'kg',l:'Siden af ballerne',n:'Hofteabduktion',v:1,sy:104,hy:
 kick:{m:['glu'],k:'kg',l:'Baller',n:'Kickback i kabel',s:[[166,58],[172,62]],h:[154,118],hd:[[171,35],[180,40]],w:[212,102],a:[[160,204],[98,186]],a2:[162,208],toe2:[177,211],g:'low',d:'cableleg',t:['Sæt remmen om anklen, og hold fast i stativet.','Før benet bagud, til du mærker ballen spænde.','Gå langsomt tilbage. Tag alle reps, og skift ben.'],f:'Du svajer i lænden for at komme højere. Hold overkroppen i ro, og løft kun med ballen.',q:'cable glute kickback form'},
 bulgar:{m:['quad','glu'],k:'db',big:1,l:'Baller og forlår',n:'Bulgarsk split squat',s:[[152,62],[158,102]],h:[[148,124],[146,163]],hd:[[156,39],[166,80]],w:[[152,127],[158,167]],a:[192,208],a2:[94,164],toe2:[80,168],g:'bbox',d:'db',t:['Stå et godt skridt foran bænken med den bagerste fod på bænken.','Læn overkroppen lidt frem, og sænk dig lige ned.','Pres op gennem hælen på det forreste ben. Skift ben efter alle reps.'],f:'Den forreste fod står for tæt på bænken. Ryk den frem, så hælen bliver i gulvet.',q:'bulgarian split squat glute form'},
 stepup:{m:['quad','glu'],k:'db',big:1,l:'Baller og forlår',n:'Step-up',s:[[142,64],[172,30]],h:[[130,124],[169,92]],hd:[[148,42],[175,7]],w:[[144,129],[174,95]],a:[172,182],a2:[[118,208],[152,184]],g:'sbox',d:'db',t:['Sæt hele foden op på kassen.','Pres gennem hælen, og rejs dig op på kassen.','Sænk dig langsomt ned igen. Tag alle reps, og skift ben.'],f:'Du sætter af med det nederste ben. Lad det øverste ben gøre arbejdet.',q:'dumbbell step up glute form'}});
+P.benloft={m:['abs'],k:'bw',l:'Mave',n:'Liggende benløft',s:[98,203],h:[158,204],hd:[75,203],w:[146,209],eb:-1,la:1,a:[[250,199],[172,111]],t:['Lig på ryggen med hænderne ved siden af eller under bagdelen.','Løft de næsten strakte ben, til de peger mod loftet.','Sænk langsomt, så langt lænden bliver i gulvet.'],f:'Lænden slipper gulvet. Bøj knæene lidt, eller sænk benene mindre.',q:'lying leg raise form'};
 P.benpreshoj={...P.benpres,m:['glu','ham','quad'],l:'Baller og baglår',n:'Benpres, høje fødder',t:['Sæt fødderne højt på pladen i skulderbredde.','Sænk roligt, så langt lænden bliver på puden.','Pres op gennem hælene uden at låse knæene hårdt.'],f:'Bagdelen løfter sig fra sædet i bunden. Stop lidt før.',q:'leg press high foot placement glutes'};
 Object.assign(P.hip,{l:'Baller og baglår'});
 const ALT={
 abdukt:[['kick','Rammer ballerne ét ben ad gangen.'],['bro','Kræver intet udstyr.']],
-kick:[['abdukt','Træner siden af ballerne i maskine.'],['bro','Kræver intet udstyr.'],['stepup','Træner baller og lår samtidig.']],
+crunch:[['benloft','Træner maven med vægt på den nederste del.']],
+benloft:[['crunch','Lettere at styre og skånsom for hoften.']],
+kick:[['bro','Kræver intet udstyr.'],['stepup','Træner baller og lår samtidig.']],
 bulgar:[['split','Samme øvelse med begge fødder i gulvet. Lettere at balancere.'],['stepup','Ét ben ad gangen på en kasse.'],['benpreshoj','Tungt og uden krav til balance.']],
 stepup:[['bulgar','Mere stræk i ballen.'],['split','Begge fødder i gulvet.'],['goblet','Træner begge ben samtidig.']],
-benpreshoj:[['bulgar','Fri vægt og ét ben ad gangen.'],['hip','Rammer ballerne mest direkte.'],['goblet','Kræver kun en håndvægt.']],
+benpreshoj:[['benpres','Fødderne midt på pladen. Lidt mere forlår.'],['bulgar','Fri vægt og ét ben ad gangen.'],['hip','Rammer ballerne mest direkte.'],['goblet','Kræver kun en håndvægt.']],
 baenk:[['brystm','Maskinen styrer banen, så du kan træne tungt uden makker.'],['skraa','Samme muskler med mere vægt på øvre bryst.'],['armboj','Kræver intet udstyr.']],
 skraa:[['brystm','Stabil og nem at justere.'],['baenk','Samme pres, bare fladt.'],['flyes','Træner brystet uden at trætte triceps.']],
 brystm:[['baenk','Samme muskler med fri vægt.'],['skraa','Mere øvre bryst.'],['armboj','Kræver intet udstyr.']],
@@ -130,7 +133,7 @@ function draw(x,t){
    o+=ci(M(w,s),5.4,SK);if(x.d=='hnd')o+=ln([M([w[0],w[1]-6],s),M([w[0],w[1]+6],s)],6,RD)}
   return o}
  const s=at(x.s,t),h=at(x.h,t),hd=at(x.hd,t),w=x.e?arc(x.e,x.w,t):x.pol?arc(s,x.w,t):at(x.w,t),e=x.e||ik(s,w,34,32,x.eb||1),B=x.fs||1;
- const k0=x.k_&&at(x.k_,t),a=x.k_&&!Array.isArray(x.k_[0])?arc(x.k_,x.a,t):at(x.a,t),k=k0||ik(h,a,48,48,-1);
+ const k0=x.k_&&at(x.k_,t),a=x.la?arc(h,x.a,t):x.k_&&!Array.isArray(x.k_[0])?arc(x.k_,x.a,t):at(x.a,t),k=k0||ik(h,a,48,48,-1);
  let toe=x.toe||[a[0]+15,a[1]+3];if(x.fr){const dx=a[0]-k[0],dy=a[1]-k[1],r=Math.hypot(dx,dy);toe=[a[0]+x.fr*dy/r*14,a[1]-x.fr*dx/r*14]}
  if(x.a2){const z=at(x.a2,t);o+=leg(h,ik(h,z,48,48,-1),z,x.toe2||[z[0]+11,z[1]+(z[1]>200?3:10)],1)}
  if(x.d=='plate')o+=plate(w);if(x.d=='platesh')o+=plate([s[0]-6,s[1]-6]);
