@@ -1,5 +1,5 @@
-/* v1.4.0 */
-:root{--ver:"1.4.0"}
+/* v1.5.0 */
+:root{--ver:"1.5.0"}
 @font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/b400.woff2)}
 @font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/b500.woff2)}
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/b600.woff2)}
@@ -73,6 +73,7 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.8,.3,1)}@keyframes up{from{trans
 .lb{font-size:14px;font-weight:600;color:var(--mut);display:block}.lb input,.lb select,.lb textarea{color:var(--ink);margin-top:4px;font-weight:500}
 .day{border-top:8px solid var(--soft);margin-inline:-18px;padding:18px}.it{padding:12px 0;border-bottom:1px solid var(--line)}.r3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 46px 46px;gap:8px;align-items:end;margin-top:8px}.sq{height:48px;border-radius:12px;background:var(--soft);display:grid;place-items:center}
 .stick{position:sticky;bottom:0;background:var(--bg);padding:12px 0 4px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.g3 .btn{padding:8px 4px}
 /* Mad */
 .fd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}.fd .num{font-size:52px}.bar{height:8px;border-radius:8px;background:var(--deep);overflow:hidden;margin:8px 0 6px}.bar i{display:block;height:100%;background:var(--yel);border-radius:8px}
 .chips{display:flex;gap:8px;overflow-x:auto;margin-inline:-18px;padding:2px 18px;scrollbar-width:none}.chips button{flex:none;min-height:48px;padding:6px 16px;border-radius:24px;background:var(--soft);font-weight:600;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
